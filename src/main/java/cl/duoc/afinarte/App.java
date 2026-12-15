@@ -2,24 +2,28 @@ package cl.duoc.afinarte;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import java.net.URL;
+import java.io.IOException;
+import java.util.Objects;
 
 public class App extends Application {
-    private static final String VISTA_PRINCIPAL = "/cl/duoc/afinarte/view/main-view.fxml";
-
     @Override
-    public void start(Stage stage) throws Exception {
-        URL vista = App.class.getResource(VISTA_PRINCIPAL);
-        if (vista == null) {
-            throw new IllegalStateException("No se encontró la vista principal: " + VISTA_PRINCIPAL);
-        }
-        Parent root = FXMLLoader.load(vista);
-        stage.setTitle("Taller de instrumentos Afinarte");
-        stage.setScene(new Scene(root));
+    public void start(Stage stage) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("/cl/duoc/afinarte/view/main-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 1120, 650);
+        scene.getStylesheets().add(Objects.requireNonNull(
+                App.class.getResource("/cl/duoc/afinarte/css/style.css")).toExternalForm());
+
+        stage.setTitle("Afinarte — Sistema de Gestión de Reparaciones Musicales");
+        stage.setMinWidth(980);
+        stage.setMinHeight(580);
+        stage.setScene(scene);
         stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch();
     }
 }
